@@ -29,8 +29,6 @@ data/
 # Synthetic demo data written by npm run demo:seed
 data-demo/
 
-# Local API research notes: never publish (endpoint inventory stays on this machine)
-docs/api-findings.md
 # Temporary snapshots created by package replace-import; removed on success
 data.replaced-*/
 

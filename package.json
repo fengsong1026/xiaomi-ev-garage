@@ -1,16 +1,16 @@
 {
-  "name": "ev-garage",
+  "name": "xiaomi-ev-garage",
   "version": "0.1.0",
   "private": true,
   "description": "Owner-authorized, read-only local garage for Xiaomi EV trip and charging data",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/fengsong1026/ev-garage.git"
+    "url": "git+https://github.com/fengsong1026/xiaomi-ev-garage.git"
   },
-  "homepage": "https://github.com/fengsong1026/ev-garage#readme",
+  "homepage": "https://github.com/fengsong1026/xiaomi-ev-garage#readme",
   "bugs": {
-    "url": "https://github.com/fengsong1026/ev-garage/issues"
+    "url": "https://github.com/fengsong1026/xiaomi-ev-garage/issues"
   },
   "keywords": [
     "xiaomi",

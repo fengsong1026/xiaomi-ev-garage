@@ -13,7 +13,7 @@
 - 真实轨迹坐标，或含真实位置的地图截图
 - `capture.jsonl`、`session.json`、HAR 或其中的片段
 
-请通过 GitHub 的私密漏洞报告提交：仓库 **Security → Report a vulnerability**（<https://github.com/fengsong1026/ev-garage/security/advisories/new>）。报告里只写复现步骤、影响范围和必要的字段名，不要附带真实凭据或轨迹。
+请通过 GitHub 的私密漏洞报告提交：仓库 **Security → Report a vulnerability**（<https://github.com/fengsong1026/xiaomi-ev-garage/security/advisories/new>）。报告里只写复现步骤、影响范围和必要的字段名，不要附带真实凭据或轨迹。
 
 ## 在范围内
 

@@ -12,14 +12,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `npm run replay` 同时启动 Vite（127.0.0.1:43174）和 `src/apps/server`（127.0.0.1:43173）。数据包由 `src/platform/package/` 打包，只接受版本 3。包内是 `data/vehicles/` 归档，不含数据库，含 VIN、车牌与精确 GPS，默认口令加密。导入前备份写入 `backups/`。
 
-目录、命令和数据流以 `docs/architecture.md` 为准。接口事实以采集代码实际调用的端点为准；详细的接口调研记录只留本机，不随仓库发布。新车主操作顺序是 `docs/owner.md`。
+目录、命令和数据流以 `docs/architecture.md` 为准。接口事实以采集代码实际调用的端点为准；详细的接口调研记录见 `docs/api-findings.md`。新车主操作顺序是 `docs/owner.md`。
 
 ## 核心原则（硬性约束）
 
 - 仅采集**车主本人授权、本人账号及车辆**的数据；不绕过鉴权、证书固定、签名校验或应用层加密。若正常授权访问不可行，改用官方个人数据副本、App 分享/导出或项目方正式集成，**不篡改 App**。
 - **只读采集**。严禁实现车辆控制、解锁、启动、空调等功能。
 - 不采集其他车主/车辆数据；不假设小米云端永久保存全部历史 GPS 轨迹。
-- 接口路径、参数、认证与分页已通过本人授权抓包确认（记录在本机，不入库），但仍属 App 内部接口，可能变化；不要臆造未观察到的字段。
+- 接口路径、参数、认证与分页已通过本人授权抓包确认（见 `docs/api-findings.md`），但仍属 App 内部接口，可能变化；不要臆造未观察到的字段。
 - 不把「App 能展示轨迹」等同于「服务端允许导出原始 GPS 点」；地图上看到的路线可能是按路网计算出的，并非真实 GPS 轨迹。
 
 ## 敏感数据处理（硬性）
@@ -133,7 +133,7 @@ npm run demo:seed          # 只生成合成示例数据
 
 ## 实测接口结论
 
-详见本机调研记录（不入库，只有字段名与类型，无任何值）。核心事实：
+详见 `docs/api-findings.md`（只有字段名与类型，无任何值）。核心事实：
 
 - 行程采集调用 `mobile.iccc.xiaomiev.com` 上的 `/mobile/trip/list`、`/mobile/trip/detail`、`/mobile/trip/track`、`/mobile/trip/queryTripMonths`、`/mobile/trip/queryMonthStats`，以及车辆列表。`/mobile/trip/dataPage` 抓包里出现过，当前不调用。
 - `/mobile/trip/track` 返回 `locationTrack[]{times, longitude, latitude}`，确认是真实坐标点；短途十余点、长途上百点，点数与行程长度相关，采样间隔待评估。
