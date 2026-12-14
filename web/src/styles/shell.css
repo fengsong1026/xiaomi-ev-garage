@@ -12,11 +12,13 @@
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 18px;
+  gap: 20px;
   height: var(--nav-h);
-  padding: 0 var(--gutter);
-  background: var(--bg-2);
-  border-bottom: 1px solid var(--line);
+  padding: 0 20px;
+  background: var(--bar);
+  border-bottom: 0.5px solid var(--line);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
 }
 
 .brand {
@@ -30,41 +32,19 @@
 
 .brand:hover {
   color: var(--text);
-}
-
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  color: var(--drive);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-control);
-  background: color-mix(in srgb, var(--drive) 6%, transparent);
-}
-
-.brand-copy {
-  display: grid;
-  min-width: 0;
-  line-height: 1.05;
+  text-decoration: none;
 }
 
 .brand-word {
-  font-size: 13px;
+  font-family: var(--font-display);
+  font-size: 17px;
   font-weight: 600;
-  letter-spacing: 0.12em;
-}
-
-.brand-sub {
-  margin-top: 3px;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  color: var(--text-3);
+  letter-spacing: -0.022em;
 }
 
 .topnav {
   display: flex;
-  align-self: stretch;
+  align-items: center;
   min-width: 0;
   gap: 2px;
   overflow-x: auto;
@@ -76,40 +56,29 @@
 }
 
 .topnav-link {
-  position: relative;
   display: flex;
   align-items: center;
   gap: 6px;
-  height: 100%;
+  height: 32px;
   padding: 0 12px;
-  color: var(--text-3);
-  font-size: var(--text-sm);
+  color: var(--text-2);
+  font-size: var(--text-md);
+  font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
-  transition: color var(--dur-fast) var(--ease);
-}
-
-.topnav-link::after {
-  content: "";
-  position: absolute;
-  right: 12px;
-  bottom: -1px;
-  left: 12px;
-  height: 2px;
-  background: transparent;
+  border-radius: var(--radius-round);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
 .topnav-link:hover {
-  color: var(--text-2);
+  color: var(--text);
+  background: var(--fill);
+  text-decoration: none;
 }
 
 .topnav-link.router-link-active {
-  color: var(--text);
-}
-
-.topnav-link.router-link-active::after {
-  background: var(--drive);
-  box-shadow: 0 0 12px color-mix(in srgb, var(--drive) 55%, transparent);
+  color: var(--drive);
+  background: var(--drive-soft);
 }
 
 .topbar-end {
@@ -134,16 +103,14 @@
 }
 
 .status-dot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: var(--radius-round);
-  background: var(--drive);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--drive) 50%, transparent);
+  background: var(--ok);
 }
 
 .status-chip[data-state="error"] .status-dot {
   background: var(--danger);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--danger) 50%, transparent);
 }
 
 .status-chip[data-state="loading"] .status-dot {
@@ -159,8 +126,8 @@
   padding: 0;
   color: var(--text-2);
   background: transparent;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-control);
+  border: 0;
+  border-radius: var(--radius-round);
   transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
 }
 
@@ -182,10 +149,11 @@
   max-width: 190px;
   padding: 0 28px 0 28px;
   color: var(--text);
-  background: var(--surface-2);
-  border: 1px solid var(--line-strong);
+  background: var(--fill);
+  border: 0;
   border-radius: var(--radius-control);
   font-size: var(--text-sm);
+  font-weight: 500;
   text-overflow: ellipsis;
   cursor: pointer;
 }
@@ -226,36 +194,6 @@
   height: 100%;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .page-enter > :nth-child(-n + 4) {
-    animation: page-rise var(--dur-slow) var(--ease) both;
-  }
-
-  .page-enter > :nth-child(2) {
-    animation-delay: 40ms;
-  }
-
-  .page-enter > :nth-child(3) {
-    animation-delay: 80ms;
-  }
-
-  .page-enter > :nth-child(4) {
-    animation-delay: 120ms;
-  }
-}
-
-@keyframes page-rise {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 @media (max-width: 800px) {
   .topbar {
     flex-wrap: wrap;
@@ -266,10 +204,6 @@
 
   .brand {
     order: 1;
-  }
-
-  .brand-sub {
-    display: none;
   }
 
   .topbar-end {
@@ -312,14 +246,8 @@
 }
 
 @media (max-width: 520px) {
-  .brand-mark {
-    width: 26px;
-    height: 26px;
-  }
-
   .brand-word {
-    font-size: 12px;
-    letter-spacing: 0.08em;
+    font-size: 16px;
   }
 
   .vehicle-picker select {

@@ -154,8 +154,8 @@ async function doExport(): Promise<void> {
     const disposition = response.headers.get('Content-Disposition') ?? '';
     const match = /filename="([^"]+)"/.exec(disposition);
     const fallback = encrypt.value
-      ? 'ev-garage-package.tar.gz.enc'
-      : 'ev-garage-package.tar.gz';
+      ? 'xiaomi-ev-garage-package.tar.gz.enc'
+      : 'xiaomi-ev-garage-package.tar.gz';
     download(blob, match?.[1] ?? fallback);
     exportPassphrase.value = '';
     notice.value = encrypt.value
@@ -467,41 +467,43 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
 }
 
 .dialog-kicker {
-  margin-bottom: 3px;
+  margin-bottom: 2px;
   color: var(--text-3);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.08em;
+  font-size: 12px;
 }
 
 .dialog-title {
-  font-size: 20px;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .dialog-tabs {
   display: flex;
   gap: 2px;
   margin: 14px 0 12px;
-  padding: 3px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-control);
+  padding: 2px;
+  background: var(--fill);
+  border: 0;
+  border-radius: 9px;
 }
 
 .dialog-tabs button {
   flex: 1;
   height: 28px;
-  color: var(--text-3);
+  color: var(--text-2);
   background: transparent;
   border: 0;
-  border-radius: 3px;
+  border-radius: 7px;
   font-size: var(--text-sm);
+  font-weight: 590;
 }
 
 .dialog-tabs button[aria-selected="true"] {
-  color: var(--drive);
-  background: var(--drive-soft);
+  color: var(--text);
+  background: var(--seg-on);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12), 0 0.5px 1px rgba(0, 0, 0, 0.06);
 }
 
 .dialog-warn {
@@ -511,9 +513,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
   margin: 0 0 12px;
   padding: 9px 11px;
   color: var(--warn);
-  background: color-mix(in srgb, var(--warn) 8%, transparent);
-  border: 1px solid color-mix(in srgb, var(--warn) 28%, transparent);
-  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--warn) 14%, var(--surface));
+  border-radius: 12px;
   font-size: 12px;
   line-height: 1.55;
 }

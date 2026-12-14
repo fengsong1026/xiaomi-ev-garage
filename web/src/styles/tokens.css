@@ -1,64 +1,63 @@
 /*
- * ev-garage design tokens.
- * Dark is the default "night cockpit"; light is a separately tuned "daylight
- * instrument" palette, never a filter/invert of the dark one.
+ * Apple HIG tokens.
+ * Light matches the system grouped background. Dark is neutral black and gray,
+ * the same system colors, never a tinted cockpit.
  */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* surfaces */
-  --bg: #080d10;
-  --bg-2: #0c1418;
-  --surface: #101b20;
-  --surface-2: #142329;
-  --surface-3: #1a2c33;
-  --line: rgba(158, 196, 201, 0.14);
-  --line-strong: rgba(158, 196, 201, 0.28);
+  --bg: #f5f5f7;
+  --bg-2: #f5f5f7;
+  --bar: rgba(245, 245, 247, 0.84);
+  --surface: #ffffff;
+  --surface-2: #f5f5f7;
+  --surface-3: #e8e8ed;
+  --fill: rgba(120, 120, 128, 0.12);
+  --fill-strong: rgba(120, 120, 128, 0.18);
+  --line: rgba(60, 60, 67, 0.12);
+  --line-strong: rgba(60, 60, 67, 0.22);
+  --seg-on: #ffffff;
 
-  /* text */
-  --text: #e9f2f3;
-  --text-2: #b6c9cc;
-  --text-3: #7c9397;
-  --text-rgb: 233, 242, 243;
-  --grid-rgb: 182, 201, 204;
+  --text: #1d1d1f;
+  --text-2: #6e6e73;
+  --text-3: #86868b;
+  --text-rgb: 29, 29, 31;
+  --grid-rgb: 110, 110, 115;
 
-  /* signals */
-  --drive: #64e3c1;
-  --drive-rgb: 100, 227, 193;
-  --drive-soft: rgba(100, 227, 193, 0.14);
-  --charge: #f2a65a;
-  --charge-rgb: 242, 166, 90;
-  --charge-soft: rgba(242, 166, 90, 0.14);
-  --danger: #ff7b68;
-  --ok: #8cd9a8;
-  --warn: #f2c14e;
-  --focus: #9bf2de;
+  --drive: #007aff;
+  --drive-rgb: 0, 122, 255;
+  --drive-soft: rgba(0, 122, 255, 0.12);
+  --charge: #34c759;
+  --charge-rgb: 52, 199, 89;
+  --charge-soft: rgba(52, 199, 89, 0.14);
+  --danger: #ff3b30;
+  --ok: #34c759;
+  --warn: #ff9500;
+  --focus: #007aff;
+  --on-accent: #ffffff;
 
-  /* replay glass */
-  --glass: rgba(10, 18, 22, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --glass-text: #e9f2f3;
-  --on-map: #f4f8f8;
-  --on-map-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
-  --vignette: rgba(0, 0, 0, 0.24);
-  --scrim: rgba(4, 8, 10, 0.58);
+  --glass: rgba(255, 255, 255, 0.82);
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --glass-text: #1d1d1f;
+  --on-map: #1d1d1f;
+  --on-map-shadow: none;
+  --vignette: transparent;
+  --scrim: rgba(0, 0, 0, 0.4);
 
-  /* elevation */
-  --shadow-panel: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  --shadow-float: 0 18px 48px rgba(0, 0, 0, 0.38);
+  --shadow-panel: 0 1px 2px rgba(0, 0, 0, 0.04), 0 0 0 0.5px rgba(0, 0, 0, 0.05);
+  --shadow-float: 0 10px 30px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
 
-  /* type */
-  --font-ui: "Instrument Sans Variable", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", "SFMono-Regular", Menlo, monospace;
-  --text-xs: 11px;
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, monospace;
+  --text-xs: 12px;
   --text-sm: 13px;
-  --text-md: 14px;
-  --text-lg: 18px;
-  --text-xl: 24px;
-  --display: 44px;
+  --text-md: 15px;
+  --text-lg: 17px;
+  --text-xl: 32px;
+  --display: 34px;
 
-  /* spacing */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -67,70 +66,66 @@
   --space-6: 32px;
   --space-7: 48px;
   --space-8: 64px;
-  --gutter: clamp(16px, 3vw, 32px);
-  --page-max: 1240px;
-  --nav-h: 64px;
+  --gutter: clamp(20px, 3vw, 40px);
+  --page-max: 1120px;
+  --nav-h: 52px;
   --touch: 44px;
 
-  /* radii: deliberately different per layer */
-  --radius-cell: 2px;
-  --radius-control: 4px;
-  --radius-panel: 8px;
-  --radius-dialog: 12px;
+  --radius-cell: 4px;
+  --radius-control: 10px;
+  --radius-panel: 16px;
+  --radius-dialog: 20px;
   --radius-round: 999px;
 
-  /* motion */
-  --dur-fast: 120ms;
+  --dur-fast: 160ms;
   --dur: 220ms;
-  --dur-slow: 440ms;
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-slow: 320ms;
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
 
-  /* stacking */
   --z-map: 0;
   --z-overlay: 1;
   --z-hud: 2;
   --z-modal: 30;
 }
 
-:root[data-theme="light"] {
-  color-scheme: light;
-
-  --bg: #eef2f1;
-  --bg-2: #e4eae8;
-  --surface: #f9fbfa;
-  --surface-2: #eef3f1;
-  --surface-3: #e2eae7;
-  --line: rgba(16, 36, 40, 0.12);
-  --line-strong: rgba(16, 36, 40, 0.24);
-
-  --text: #102024;
-  --text-2: #41575b;
-  --text-3: #52676b;
-  --text-rgb: 16, 32, 36;
-  --grid-rgb: 16, 36, 40;
-
-  --drive: #0b7a64;
-  --drive-rgb: 11, 122, 100;
-  --drive-soft: rgba(11, 122, 100, 0.1);
-  --charge: #a85f12;
-  --charge-rgb: 168, 95, 18;
-  --charge-soft: rgba(168, 95, 18, 0.1);
-  --danger: #b3261e;
-  --ok: #1d7a4a;
-  --warn: #8a6100;
-  --focus: #0b7a64;
-
-  --glass: rgba(249, 251, 250, 0.82);
-  --glass-border: rgba(16, 36, 40, 0.14);
-  --glass-text: #102024;
-  --on-map: #102024;
-  --on-map-shadow: 0 2px 18px rgba(255, 255, 255, 0.9);
-  --vignette: rgba(16, 32, 36, 0.06);
-
-  --shadow-panel: 0 1px 2px rgba(16, 32, 36, 0.06);
-  --shadow-float: 0 18px 48px rgba(16, 32, 36, 0.16);
-}
-
 :root[data-theme="dark"] {
   color-scheme: dark;
+
+  --bg: #000000;
+  --bg-2: #000000;
+  --bar: rgba(0, 0, 0, 0.72);
+  --surface: #1c1c1e;
+  --surface-2: #2c2c2e;
+  --surface-3: #3a3a3c;
+  --fill: rgba(120, 120, 128, 0.24);
+  --fill-strong: rgba(120, 120, 128, 0.36);
+  --line: rgba(84, 84, 88, 0.65);
+  --line-strong: rgba(84, 84, 88, 0.85);
+  --seg-on: #636366;
+
+  --text: #f5f5f7;
+  --text-2: rgba(235, 235, 245, 0.6);
+  --text-3: rgba(235, 235, 245, 0.4);
+  --text-rgb: 245, 245, 247;
+  --grid-rgb: 174, 174, 178;
+
+  --drive: #0a84ff;
+  --drive-rgb: 10, 132, 255;
+  --drive-soft: rgba(10, 132, 255, 0.22);
+  --charge: #30d158;
+  --charge-rgb: 48, 209, 88;
+  --charge-soft: rgba(48, 209, 88, 0.2);
+  --danger: #ff453a;
+  --ok: #30d158;
+  --warn: #ff9f0a;
+  --focus: #0a84ff;
+
+  --glass: rgba(28, 28, 30, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-text: #f5f5f7;
+  --on-map: #f5f5f7;
+  --scrim: rgba(0, 0, 0, 0.55);
+
+  --shadow-panel: 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
 }

@@ -128,7 +128,7 @@ function titleFor(date: string, km: number, trips: number): string {
 
 .calendar-year {
   color: var(--text-2);
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--text-sm);
 }
 
@@ -225,7 +225,7 @@ function titleFor(date: string, km: number, trips: number): string {
   width: var(--cell);
   height: var(--cell);
   background: var(--surface-2);
-  border-radius: 2px;
+  border-radius: 3px;
   transition: background var(--dur-fast) var(--ease);
 }
 

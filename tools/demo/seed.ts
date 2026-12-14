@@ -1,5 +1,5 @@
 /**
- * Synthetic demo data for ev-garage.
+ * Synthetic demo data for xiaomi-ev-garage.
  *
  * Writes a fictional vehicle, a year of synthetic trips and charging sessions
  * into a separate data root (default `data-demo/`) and rebuilds its garage.db.

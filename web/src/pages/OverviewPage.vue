@@ -312,7 +312,6 @@ npm run project</pre>
         </p>
 
         <section class="kpi-strip" aria-label="归档摘要">
-          <span class="kpi-rail" aria-hidden="true">ARCHIVE</span>
           <div class="kpi-cell">
             <Metric label="总里程" :value="formatKm(tripSummary.totalKm)" unit="km" size="lg" />
           </div>
@@ -467,9 +466,8 @@ npm run project</pre>
   margin-bottom: 12px;
   padding: 8px 12px;
   color: var(--warn);
-  background: color-mix(in srgb, var(--warn) 8%, transparent);
-  border: 1px solid color-mix(in srgb, var(--warn) 28%, transparent);
-  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--warn) 14%, var(--surface));
+  border-radius: 12px;
   font-size: var(--text-sm);
 }
 
@@ -513,8 +511,7 @@ npm run project</pre>
 
 .health-meta dt {
   color: var(--text-3);
-  font-size: 10px;
-  letter-spacing: 0.04em;
+  font-size: 12px;
 }
 
 .health-meta dd {
@@ -590,16 +587,18 @@ npm run project</pre>
 .recent-action {
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   color: var(--drive);
-  border: 1px solid color-mix(in srgb, var(--drive) 34%, transparent);
-  border-radius: var(--radius-control);
+  background: var(--fill);
+  border: 0;
+  border-radius: var(--radius-round);
   text-decoration: none;
 }
 
 .recent-action:hover {
   background: var(--drive-soft);
+  text-decoration: none;
 }
 
 .recent-action--empty {

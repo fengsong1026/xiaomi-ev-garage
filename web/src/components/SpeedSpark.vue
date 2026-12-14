@@ -93,7 +93,7 @@ function draw(): void {
 
   ctx.strokeStyle = palette.grid;
   ctx.fillStyle = palette.label;
-  ctx.font = '10px "Geist Mono Variable", ui-monospace, monospace';
+  ctx.font = '11px -apple-system, "PingFang SC", sans-serif';
   ctx.textAlign = 'right';
   ctx.textBaseline = 'middle';
   for (const value of [0, activeRange.maxV / 2, activeRange.maxV]) {

@@ -303,7 +303,7 @@ npm run project</pre>
 }
 
 .chip[aria-pressed="true"] .chip-count {
-  color: var(--drive);
+  color: color-mix(in srgb, var(--on-accent) 78%, transparent);
 }
 
 .trips-meta {
@@ -346,13 +346,15 @@ npm run project</pre>
   width: 28px;
   height: 28px;
   color: var(--drive);
-  border: 1px solid color-mix(in srgb, var(--drive) 34%, transparent);
-  border-radius: var(--radius-control);
+  background: var(--fill);
+  border: 0;
+  border-radius: var(--radius-round);
   text-decoration: none;
 }
 
 .row-action:hover {
   background: var(--drive-soft);
+  text-decoration: none;
 }
 
 @media (max-width: 720px) {

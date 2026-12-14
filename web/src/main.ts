@@ -1,7 +1,5 @@
 import { createApp } from 'vue';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import '@fontsource-variable/instrument-sans';
-import '@fontsource-variable/geist-mono';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/shell.css';

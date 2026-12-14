@@ -223,18 +223,16 @@ function openDialog(tab: 'export' | 'import'): void {
 .action-icon {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   color: var(--drive);
   background: var(--drive-soft);
-  border: 1px solid color-mix(in srgb, var(--drive) 32%, transparent);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-round);
 }
 
 .action-icon[data-tone="charge"] {
   color: var(--charge);
   background: var(--charge-soft);
-  border-color: color-mix(in srgb, var(--charge) 34%, transparent);
 }
 
 .action-copy {

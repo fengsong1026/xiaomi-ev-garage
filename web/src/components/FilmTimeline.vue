@@ -42,7 +42,7 @@ function draw(): void {
   ctx.strokeStyle = palette.grid;
   ctx.lineWidth = dpr;
   ctx.fillStyle = palette.label;
-  ctx.font = `${11 * dpr}px "Geist Mono Variable", ui-monospace, monospace`;
+  ctx.font = `${11 * dpr}px ui-monospace, "SF Mono", monospace`;
   let lastMonth = '';
   for (const mark of listShanghaiMidnights(props.startMs, props.endMs)) {
     const x = xOf(mark);

@@ -123,13 +123,18 @@
 }
 
 .replay .clock {
-  top: 18px;
+  top: 16px;
   left: 50%;
   transform: translateX(-50%);
+  padding: 10px 18px 12px;
   text-align: center;
   pointer-events: none;
-  color: var(--on-map);
-  text-shadow: var(--on-map-shadow);
+  color: var(--glass-text);
+  background: var(--glass);
+  border-radius: 18px;
+  box-shadow: var(--shadow-float);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
 }
 
 .replay .clock-row {
@@ -141,18 +146,18 @@
 
 .replay .clock-time {
   margin: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
-  font-size: clamp(40px, 6vw, 72px);
-  font-weight: 500;
-  letter-spacing: -0.05em;
-  line-height: 0.95;
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
 .replay .clock-date,
 .replay .clock-chip {
-  margin: 6px 0 0;
-  color: var(--on-map);
+  margin: 4px 0 0;
+  color: var(--text-2);
   font-size: 13px;
 }
 
@@ -174,16 +179,14 @@
 }
 
 .replay .phase-icon {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: #ffe1a8;
-  box-shadow: 0 0 18px rgba(255, 210, 140, 0.8);
+  background: #ffcc00;
 }
 
 .replay .phase-icon[data-phase="night"] {
-  background: #d7e4f5;
-  box-shadow: inset -6px -2px 0 #8ea0b8, 0 0 12px rgba(210, 225, 245, 0.4);
+  background: #8e8e93;
 }
 
 .replay .phase-icon[data-phase="twilight"] {
@@ -193,37 +196,13 @@
 .replay .panel {
   top: 16px;
   width: min(300px, calc(100vw - 32px));
-  padding: 12px 14px;
+  padding: 14px 16px;
   color: var(--glass-text);
   background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-panel);
+  border-radius: 18px;
   box-shadow: var(--shadow-float);
-  backdrop-filter: blur(18px);
-}
-
-.replay .panel::before,
-.replay .panel::after {
-  content: "";
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border: 0 solid color-mix(in srgb, var(--glass-text) 34%, transparent);
-  pointer-events: none;
-}
-
-.replay .panel::before {
-  top: -1px;
-  left: -1px;
-  border-top-width: 1px;
-  border-left-width: 1px;
-}
-
-.replay .panel::after {
-  right: -1px;
-  bottom: -1px;
-  border-right-width: 1px;
-  border-bottom-width: 1px;
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
 }
 
 .replay .hud-instruments {
@@ -242,13 +221,13 @@
 
 .replay .speed-value {
   margin: 0;
-  color: var(--drive);
-  font-family: var(--font-mono);
+  color: var(--glass-text);
+  font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
-  font-size: 56px;
-  font-weight: 500;
-  letter-spacing: -0.05em;
-  line-height: 0.9;
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
 }
 
 .replay .speed-unit,
@@ -264,9 +243,7 @@
   margin-top: 10px;
   padding-top: 4px;
   color: color-mix(in srgb, var(--glass-text) 52%, transparent);
-  font-family: var(--font-mono);
-  font-size: 8px;
-  letter-spacing: 0.04em;
+  font-size: 10px;
   background-image: repeating-linear-gradient(
     90deg,
     color-mix(in srgb, var(--glass-text) 24%, transparent) 0,
@@ -290,9 +267,9 @@
 }
 
 .replay .hud-group-label {
-  color: color-mix(in srgb, var(--glass-text) 52%, transparent);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 590;
 }
 
 .replay .hud-row {
@@ -306,13 +283,14 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 30px;
-  padding: 0 9px;
+  height: 32px;
+  padding: 0 12px;
   color: var(--glass-text);
-  background: color-mix(in srgb, var(--glass-text) 8%, transparent);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-control);
-  font-size: 12px;
+  background: var(--fill);
+  border: 0;
+  border-radius: var(--radius-round);
+  font-size: 13px;
+  font-weight: 590;
   transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
@@ -321,9 +299,13 @@
 }
 
 .replay .hud-btn--primary {
-  color: var(--drive);
-  background: var(--drive-soft);
-  border-color: color-mix(in srgb, var(--drive) 46%, transparent);
+  color: var(--on-accent);
+  background: var(--drive);
+}
+
+.replay .hud-btn--primary:hover {
+  color: var(--on-accent);
+  background: color-mix(in srgb, var(--drive) 86%, #000);
 }
 
 .replay .hud-btn--icon {
@@ -391,8 +373,9 @@
 }
 
 .replay .seg button[aria-pressed="true"] {
-  color: var(--drive);
-  background: var(--drive-soft);
+  color: var(--text);
+  background: var(--seg-on);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12), 0 0.5px 1px rgba(0, 0, 0, 0.06);
 }
 
 .replay .subtitle {
@@ -404,9 +387,9 @@
   color: var(--glass-text);
   background: var(--glass);
   border: 1px solid var(--glass-border);
-  border-radius: var(--radius-panel);
-  box-shadow: inset 2px 0 0 var(--drive);
-  backdrop-filter: blur(14px);
+  border-radius: 14px;
+  box-shadow: var(--shadow-float);
+  backdrop-filter: saturate(180%) blur(20px);
   pointer-events: none;
 }
 
@@ -427,8 +410,11 @@
   bottom: 0;
   display: grid;
   gap: 6px;
-  padding: 10px 16px 10px;
-  background: linear-gradient(to top, var(--bg) 28%, color-mix(in srgb, var(--bg) 72%, transparent) 68%, transparent);
+  padding: 12px 16px 14px;
+  background: var(--bar);
+  border-top: 0.5px solid var(--line);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
 }
 
 .replay .spark {
@@ -458,20 +444,21 @@
 
 .replay .film-range::-webkit-slider-thumb {
   appearance: none;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--drive);
   border-radius: 50%;
-  background: var(--drive);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--drive) 24%, transparent);
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 }
 
 .replay .film-range::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  border: 0;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--drive);
   border-radius: 50%;
-  background: var(--drive);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--drive) 24%, transparent);
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 }
 
 .replay .gate {

@@ -14,8 +14,8 @@
 - 任何车辆控制能力（解锁、启动、空调、寻车等）
 - 绕过鉴权、证书固定、签名校验或应用层加密
 - 采集他人账号或车辆、批量抓取、规避风控
-- 提交真实数据：`data/`、`capture.jsonl`、`session.json`、HAR，或含真实轨迹的截图
-- 提交含 Cookie、Token、VIN、车牌、精确坐标的日志或测试样例
+- 提交 `data/`、`capture.jsonl`、`session.json`、HAR，或含 Cookie、Token、VIN、车牌、精确坐标的日志或测试样例
+- README 界面预览使用作者本人归档的截图。不要在 issue 或 PR 里另贴轨迹、坐标、VIN 或车牌
 
 ## 本地检查
 

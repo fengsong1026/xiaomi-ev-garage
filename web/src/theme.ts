@@ -4,8 +4,8 @@ export type TTheme = 'light' | 'dark';
 
 const STORAGE_KEY = 'garage-theme';
 const THEME_COLORS: Record<TTheme, string> = {
-  dark: '#080d10',
-  light: '#eef2f1',
+  dark: '#000000',
+  light: '#f5f5f7',
 };
 
 /** Pure resolver so the precedence rules can be tested without a DOM. */

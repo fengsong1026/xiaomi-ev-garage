@@ -146,7 +146,7 @@ export function createAppServer(options: IServerOptions): Server {
     const dir = await mkdtemp(join(tmpdir(), 'garage-export-'));
     try {
       await chmod(dir, 0o700);
-      const filename = `ev-garage-package-${packageFileStamp()}${encrypt ? '.tar.gz.enc' : '.tar.gz'}`;
+      const filename = `xiaomi-ev-garage-package-${packageFileStamp()}${encrypt ? '.tar.gz.enc' : '.tar.gz'}`;
       const outFile = join(dir, filename);
       await createDataPackage({ dataDir: options.dataDir, outFile, passphrase, encrypt });
       const info = await stat(outFile);

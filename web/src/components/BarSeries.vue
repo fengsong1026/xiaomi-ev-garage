@@ -152,7 +152,7 @@ function valueText(item: IBarItem): string {
 .bar-primary {
   width: 100%;
   background: var(--charge);
-  border-radius: 1px 1px 0 0;
+  border-radius: 4px 4px 0 0;
 }
 
 .bar-secondary {

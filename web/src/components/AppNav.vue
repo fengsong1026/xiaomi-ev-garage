@@ -17,12 +17,8 @@ const NAV = [
 
 <template>
   <header class="topbar">
-    <RouterLink to="/" class="brand" aria-label="ev-garage 总览">
-      <span class="brand-mark"><AppIcon name="gauge" :size="18" /></span>
-      <span class="brand-copy">
-        <span class="brand-word">EV GARAGE</span>
-        <span class="brand-sub">车辆档案</span>
-      </span>
+    <RouterLink to="/" class="brand" aria-label="车库总览">
+      <span class="brand-word">车库</span>
     </RouterLink>
 
     <nav class="topnav" aria-label="主导航">

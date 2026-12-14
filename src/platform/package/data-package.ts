@@ -123,7 +123,7 @@ async function createPreImportBackup(dataDir: string, passphrase: string, backup
     });
     const plain = join(staging, 'backup.tar.gz');
     await packArchive(staging, plain, ['data']);
-    const outFile = join(dir, `ev-garage-pre-import-${packageFileStamp()}.tar.gz.enc`);
+    const outFile = join(dir, `xiaomi-ev-garage-pre-import-${packageFileStamp()}.tar.gz.enc`);
     await encryptFile(plain, outFile, passphrase);
     return outFile;
   } catch (error) {

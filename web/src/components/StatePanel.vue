@@ -44,18 +44,16 @@ withDefaults(
 .state-icon {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   color: var(--drive);
   background: var(--drive-soft);
-  border: 1px solid color-mix(in srgb, var(--drive) 34%, transparent);
   border-radius: var(--radius-round);
 }
 
 .state-icon[data-tone="danger"] {
   color: var(--danger);
-  background: color-mix(in srgb, var(--danger) 10%, transparent);
-  border-color: color-mix(in srgb, var(--danger) 36%, transparent);
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
 }
 
 .state-skeletons {

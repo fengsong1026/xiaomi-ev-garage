@@ -25,10 +25,10 @@ function rgba(rgb: string, alpha: number): string {
  * change instead of calling getComputedStyle on every animation frame.
  */
 export function readChartPalette(): IChartPalette {
-  const driveRgb = cssVar('--drive-rgb', '100, 227, 193');
-  const chargeRgb = cssVar('--charge-rgb', '242, 166, 90');
-  const textRgb = cssVar('--text-rgb', '233, 242, 243');
-  const gridRgb = cssVar('--grid-rgb', '182, 201, 204');
+  const driveRgb = cssVar('--drive-rgb', '0, 122, 255');
+  const chargeRgb = cssVar('--charge-rgb', '52, 199, 89');
+  const textRgb = cssVar('--text-rgb', '29, 29, 31');
+  const gridRgb = cssVar('--grid-rgb', '110, 110, 115');
 
   return {
     drive: `rgb(${driveRgb})`,
@@ -39,6 +39,6 @@ export function readChartPalette(): IChartPalette {
     grid: rgba(gridRgb, 0.14),
     label: rgba(gridRgb, 0.72),
     cursor: rgba(textRgb, 0.92),
-    bg: cssVar('--bg', '#080d10'),
+    bg: cssVar('--bg', '#f5f5f7'),
   };
 }

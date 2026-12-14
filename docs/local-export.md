@@ -103,7 +103,7 @@ data/vehicles/<vid>/
 
 ```bash
 BACKUP_PASSPHRASE='你的备份口令' npm run backup
-# 输出：backups/ev-garage-YYYYMMDD-HHMMSS.tar.gz.enc（0600）
+# 输出：backups/xiaomi-ev-garage-YYYYMMDD-HHMMSS.tar.gz.enc（0600）
 ```
 
 - 使用 `openssl enc -aes-256-cbc -pbkdf2 -salt`；口令通过环境变量传入，不写入仓库。
@@ -113,7 +113,7 @@ BACKUP_PASSPHRASE='你的备份口令' npm run backup
 
   ```bash
   BACKUP_PASSPHRASE='你的备份口令' openssl enc -d -aes-256-cbc -pbkdf2 \
-    -in backups/xxx.tar.gz.enc -out ev-garage.tar.gz -pass env:BACKUP_PASSPHRASE
+    -in backups/xxx.tar.gz.enc -out xiaomi-ev-garage.tar.gz -pass env:BACKUP_PASSPHRASE
   ```
 
 - 建议定期备份到离线介质或可信存储，不要同步到公共云盘。
@@ -122,16 +122,16 @@ BACKUP_PASSPHRASE='你的备份口令' npm run backup
 
 数据页的「导入 / 导出数据包」可把 `data/` 打包带走，或在另一台机器上恢复。
 
-- **导出**：默认用口令加密为 `ev-garage-package-<时间>.tar.gz.enc`。取消勾选「使用口令加密」会导出明文 `.tar.gz`，只有明确知道风险时才这样做。
+- **导出**：默认用口令加密为 `xiaomi-ev-garage-package-<时间>.tar.gz.enc`。取消勾选「使用口令加密」会导出明文 `.tar.gz`，只有明确知道风险时才这样做。
 - **包内容**：根目录 `manifest.json`（格式 `garage-data-package`，版本 3）+ `data/vehicles/<vid>/` 归档。不打包 `garage.db` 和 `*.tmp`。清单只记录格式、时间和是否加密，不含坐标。
 - **导入**：只接受版本 3。默认按车辆目录合并，同名文件以包内为准。勾选覆盖会先清空现有 `data/` 再换成包内快照。导入后逐车重建数据库。
-- **导入前备份**：现有 `data/` 非空时，两种模式都会先在 `backups/` 生成 `ev-garage-pre-import-<时间>.tar.gz.enc`，使用导入时填写的同一口令；备份失败会中止导入。
+- **导入前备份**：现有 `data/` 非空时，两种模式都会先在 `backups/` 生成 `xiaomi-ev-garage-pre-import-<时间>.tar.gz.enc`，使用导入时填写的同一口令；备份失败会中止导入。
 - 导入只认当前清单格式。整目录备份仍用 `npm run backup`。
 - 加密参数与备份脚本一致：
 
   ```bash
   openssl enc -d -aes-256-cbc -pbkdf2 \
-    -in ev-garage-package-xxx.tar.gz.enc -out package.tar.gz -pass env:PASS
+    -in xiaomi-ev-garage-package-xxx.tar.gz.enc -out package.tar.gz -pass env:PASS
   tar -tzf package.tar.gz
   ```
 

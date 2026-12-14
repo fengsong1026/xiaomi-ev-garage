@@ -383,28 +383,26 @@ npm run project</pre>
   display: grid;
   gap: 1px;
   min-width: 74px;
-  padding: 6px 9px;
-  color: var(--text-3);
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-control);
+  padding: 6px 12px;
+  color: var(--text);
+  background: var(--fill);
+  border: 0;
+  border-radius: var(--radius-round);
   text-align: left;
 }
 
 .month-pill:hover {
-  color: var(--text-2);
-  background: var(--surface-2);
+  background: var(--fill-strong);
 }
 
 .month-pill[aria-pressed="true"] {
-  color: var(--charge);
-  background: var(--charge-soft);
-  border-color: color-mix(in srgb, var(--charge) 40%, transparent);
+  color: var(--on-accent);
+  background: var(--charge);
 }
 
 .month-name {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
+  font-weight: 590;
 }
 
 .month-count {

@@ -27,7 +27,7 @@ mkdir -p "$BACKUP_DIR"
 chmod 700 "$BACKUP_DIR"
 
 TIMESTAMP="$(date +%Y%m%d-%H%M%S)"
-PLAIN="$BACKUP_DIR/ev-garage-$TIMESTAMP.tar.gz"
+PLAIN="$BACKUP_DIR/xiaomi-ev-garage-$TIMESTAMP.tar.gz"
 ENCRYPTED="$PLAIN.enc"
 
 cleanup() {
@@ -50,4 +50,4 @@ openssl enc -aes-256-cbc -pbkdf2 -salt \
 chmod 600 "$ENCRYPTED"
 echo "Encrypted backup written: $ENCRYPTED"
 echo "Decrypt with:"
-echo "  openssl enc -d -aes-256-cbc -pbkdf2 -in \"$ENCRYPTED\" -out ev-garage.tar.gz -pass env:BACKUP_PASSPHRASE"
+echo "  openssl enc -d -aes-256-cbc -pbkdf2 -in \"$ENCRYPTED\" -out xiaomi-ev-garage.tar.gz -pass env:BACKUP_PASSPHRASE"

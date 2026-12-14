@@ -21,7 +21,7 @@ notify() {
     return
   fi
   if command -v osascript >/dev/null 2>&1; then
-    osascript -e "display notification \"$1\" with title \"ev-garage\"" >/dev/null 2>&1 || true
+    osascript -e "display notification \"$1\" with title \"xiaomi-ev-garage\"" >/dev/null 2>&1 || true
   fi
 }
 

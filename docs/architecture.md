@@ -165,4 +165,4 @@ data/vehicles/<vid>/
 
 数据包由 `src/platform/package/` 生成。清单格式是 `garage-data-package` 版本 3，内容是 `manifest.json` 加 `data/vehicles/<vid>/` 里的归档。不打包 `garage.db` 和 `*.tmp`。默认用口令做 AES-256-CBC（`openssl enc -aes-256-cbc -pbkdf2`）。导入只接受版本 3：合并按车辆目录覆盖，替换换成包内的 `data/`。现有目录非空时，先在 `backups/` 写加密备份，备份失败则中止。导入后逐车重建数据库。
 
-`npm run backup` 把整个 `data/`（含数据库）打成 `backups/ev-garage-<时间>.tar.gz.enc`。口令用 `BACKUP_PASSPHRASE`，不写进仓库，并与会话文件分开保管；数据目录和备份目录可用 `DATA_DIR` / `BACKUP_DIR` 覆盖。这种整目录备份没有数据包清单，不能从「数据」页导入。
+`npm run backup` 把整个 `data/`（含数据库）打成 `backups/xiaomi-ev-garage-<时间>.tar.gz.enc`。口令用 `BACKUP_PASSPHRASE`，不写进仓库，并与会话文件分开保管；数据目录和备份目录可用 `DATA_DIR` / `BACKUP_DIR` 覆盖。这种整目录备份没有数据包清单，不能从「数据」页导入。

@@ -168,6 +168,8 @@ export function createCarLayer(): ICarLayer {
       sun.intensity = 1.2 - pose.headlight * 0.75;
       ambient.intensity = 0.75 - pose.headlight * 0.35;
       const displayScale = DISPLAY_SCALE * (pose.scale ?? 1);
+      // mainMatrix maps mercator coordinates into clip space. See MapLibre's
+      // custom-layer 3D model example.
       projectionMatrix.fromArray(args.defaultProjectionData.mainMatrix);
       scaleVector.set(scale * displayScale, -scale * displayScale, scale * displayScale);
       modelMatrix
